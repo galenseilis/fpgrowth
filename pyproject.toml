@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fpgrowth"
+version = "0.2.0"
+description = "A dependency-free, pure-Python implementation of the FP-Growth frequent itemset mining algorithm."
+readme = "README.md"
+requires-python = ">=3.7"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Galen M. Seilis", email = "seilis@unbc.ca" },
+]
+keywords = [
+    "data-mining",
+    "frequent-itemset",
+    "association-rules",
+    "fp-growth",
+    "frequent-pattern-mining",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://galenseilis.github.io/fpgrowth/"
+Documentation = "https://galenseilis.github.io/fpgrowth/"
+Repository = "https://github.com/galenseilis/fpgrowth"
+Issues = "https://github.com/galenseilis/fpgrowth/issues"
+
+[project.scripts]
+fpgrowth = "fpgrowth.cli:main"
+
+[project.optional-dependencies]
+docs = [
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.24",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

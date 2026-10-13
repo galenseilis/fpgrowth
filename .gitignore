@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+site/
+.venv/
+venv/
+*.prof
+MiningResults.txt
+frequent_patterns_data.txt
