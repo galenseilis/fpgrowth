@@ -41,8 +41,8 @@ fpgrowth = "fpgrowth.cli:main"
 
 [project.optional-dependencies]
 docs = [
-    "mkdocs-material>=9.7.7",
-    "mkdocstrings[python]>=1.0.6",
+    "mkdocs-material>=9.8.2",
+    "mkdocstrings[python]>=1.0.8",
 ]
 
 [tool.setuptools.packages.find]
