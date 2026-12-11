@@ -25,7 +25,7 @@ python3 -m pip install -e .
 ```
 
 This installs the `fpgrowth` package and the `fpgrowth` console script. No
-third-party packages are required at runtime (Python 3.7+).
+third-party packages are required at runtime (Python 3.10+).
 
 ## Quickstart
 
