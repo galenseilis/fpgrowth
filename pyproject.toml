@@ -7,7 +7,7 @@ name = "fpgrowth"
 version = "0.2.0"
 description = "A dependency-free, pure-Python implementation of the FP-Growth frequent itemset mining algorithm."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { file = "LICENSE" }
 authors = [
     { name = "Galen M. Seilis", email = "seilis@unbc.ca" },
