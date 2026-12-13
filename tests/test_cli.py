@@ -28,6 +28,12 @@ class CliParserTests(unittest.TestCase):
         args = build_parser().parse_args(["-i", "data.txt"])
         self.assertEqual(args.out_file, "MiningResults.txt")
         self.assertEqual(args.min_supp, 0.5)
+        self.assertFalse(args.absolute)
+
+    def test_absolute_flag(self):
+        args = build_parser().parse_args(["-i", "data.txt", "-m", "3", "-a"])
+        self.assertTrue(args.absolute)
+        self.assertEqual(args.min_supp, 3.0)
 
 
 class CliMainTests(unittest.TestCase):
@@ -60,6 +66,23 @@ class CliMainTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             with contextlib.redirect_stdout(io.StringIO()):
                 main(["-i", self.in_file, "-m", "2.0"])
+
+    def test_absolute_min_support(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            exit_code = main(
+                ["-i", self.in_file, "-o", self.out_file, "-m", "3", "-a"]
+            )
+        self.assertEqual(exit_code, 0)
+        with open(self.out_file, "r", encoding="utf-8") as handle:
+            lines = handle.read().splitlines()
+        self.assertEqual(lines[0], "|FPs| = 4")
+        self.assertIn("2 5 : 3", lines)
+        self.assertNotIn("2 3 5 : 2", lines)
+
+    def test_negative_absolute_min_support_raises(self):
+        with self.assertRaises(ValueError):
+            with contextlib.redirect_stdout(io.StringIO()):
+                main(["-i", self.in_file, "-m", "-1", "-a"])
 
     def test_module_entry_point(self):
         env = dict(os.environ)
