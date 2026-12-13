@@ -37,6 +37,9 @@ fpgrowth -i data.txt
 
 # Explicit threshold and output file
 fpgrowth -i data.txt -m 0.5 -o frequent_patterns_data.txt
+
+# Absolute minimum support (at least 3 transactions)
+fpgrowth -i data.txt -m 3 -a
 ```
 
 Without installing, run it from the repository root:
@@ -45,8 +48,9 @@ Without installing, run it from the repository root:
 PYTHONPATH=src python3 -m fpgrowth -i data.txt -m 0.5 -o out.txt
 ```
 
-`-m/--min_supp` is a **relative** support in `[0, 1]`; it is multiplied by the
-number of transactions to obtain the absolute count.
+`-m/--min_supp` is a **relative** support in `[0, 1]` by default; it is
+multiplied by the number of transactions to obtain the absolute count. Add
+`-a/--absolute` to interpret `-m` as an absolute count instead.
 
 ### Python API
 

@@ -64,7 +64,15 @@ def build_parser() -> argparse.ArgumentParser:
         "--min_supp",
         type=float,
         default=0.5,
-        help="Minimum support threshold as a float between 0 and 1. (default=0.5)",
+        help="Minimum support threshold. Relative frequency between 0 and 1, "
+        "or an absolute count with --absolute. (default=0.5)",
+    )
+    parser.add_argument(
+        "-a",
+        "--absolute",
+        action="store_true",
+        help="Interpret --min_supp as an absolute support count instead of a "
+        "relative frequency.",
     )
     return parser
 
@@ -80,13 +88,20 @@ def main(argv: Optional[List[str]] = None) -> int:
         ``0`` on success.
 
     Raises:
-        ValueError: If ``--min_supp`` is outside ``[0, 1]``.
+        ValueError: If ``--min_supp`` is outside ``[0, 1]`` (relative mode) or
+            negative (absolute mode).
         OSError: If the input file cannot be read.
     """
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    if not 0.0 <= args.min_supp <= 1.0:
+    if args.absolute:
+        if args.min_supp < 0:
+            raise ValueError(
+                "--min_supp must be a non-negative count when --absolute is set; "
+                "got {!r}".format(args.min_supp)
+            )
+    elif not 0.0 <= args.min_supp <= 1.0:
         raise ValueError(
             "--min_supp must be a relative frequency between 0 and 1; got {!r}".format(
                 args.min_supp
@@ -96,8 +111,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     print("Reading transactions from {!r}...".format(args.in_file))
     _, transactions = read_database(args.in_file)
 
-    print("Mining frequent patterns with min_supp={}...".format(args.min_supp))
-    itemsets = mine_frequent_itemsets(transactions, args.min_supp)
+    print(
+        "Mining frequent patterns with min_supp={}{}...".format(
+            args.min_supp, " (absolute)" if args.absolute else ""
+        )
+    )
+    itemsets = mine_frequent_itemsets(
+        transactions, args.min_supp, absolute=args.absolute
+    )
 
     print("Writing frequent patterns to {!r}...".format(args.out_file))
     count = write_frequent_itemsets(args.out_file, itemsets)
